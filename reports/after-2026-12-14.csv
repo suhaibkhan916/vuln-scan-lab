@@ -1,0 +1,827 @@
+IP,Hostname,Port,Port Protocol,CVSS,Severity,QoD,Solution Type,NVT Name,Summary,Specific Result,NVT OID,CVEs,Task ID,Task Name,Timestamp,Result ID,Impact,Solution,Affected Software/OS,Vulnerability Insight,Vulnerability Detection Method,Product Detection Result,BIDs,CERTs,Other References
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,10.0,Critical,80,"Mitigation","Operating System (OS) End of Life (EOL) Detection","The Operating System (OS) on the remote host has reached the end
+  of life (EOL) and should not be used anymore.","The ""Ubuntu"" Operating System on the remote host has reached the end of life.
+
+CPE:               cpe:/o:canonical:ubuntu_linux:8.04
+Installed version,
+build or SP:       8.04
+EOL date:          2013-05-09
+EOL info:          https://documentation.ubuntu.com/project/release-team/list-of-releases/
+",1.3.6.1.4.1.25623.1.0.103674,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,910dbe77-89cc-428f-ac8c-24ea32c677e8,"An EOL version of an OS is not receiving any security updates
+  from the vendor. Unfixed security vulnerabilities might be leveraged by an attacker to compromise
+  the security of this host.","Update the OS on the remote host to a version which is still
+  supported and receiving security updates by the vendor.
+
+  Note / Important: Please create an override for this result if the target host is a:
+
+  - Windows system with Extended Security Updates (ESU)
+
+  - System with additional 3rd-party / non-vendor security updates like e.g. from 'TuxCare',
+  'Freexian Extended LTS' or similar","","","Checks if an EOL version of an OS is present on the target
+  host.
+Details:
+Operating System (OS) End of Life (EOL) Detection
+(OID: 1.3.6.1.4.1.25623.1.0.103674)
+Version used: 2025-05-21T05:40:19Z
+","Product: cpe:/o:canonical:ubuntu_linux:8.04
+Method: OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.105937)
+","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,5.3,Medium,80,"Mitigation","Weak Key Exchange (KEX) Algorithm(s) Supported (SSH)","The remote SSH server is configured to allow / support weak key
+  exchange (KEX) algorithm(s).","The remote SSH server supports the following weak KEX algorithm(s):
+
+KEX algorithm                      | Reason
+-------------------------------------------------------------------------------------------
+diffie-hellman-group-exchange-sha1 | Using SHA-1
+diffie-hellman-group1-sha1         | Using Oakley Group 2 (a 1024-bit MODP group) and SHA-1
+",1.3.6.1.4.1.25623.1.0.150713,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,499e42c8-096a-4c58-854c-6ed96536266c,"An attacker can quickly break individual connections.","Disable the reported weak KEX algorithm(s)
+
+  - 1024-bit MODP group / prime KEX algorithms:
+
+  Alternatively use elliptic-curve Diffie-Hellmann in general, e.g. Curve 25519.","","'- 1024-bit MODP group / prime KEX algorithms:
+
+  Millions of HTTPS, SSH, and VPN servers all use the same prime numbers for Diffie-Hellman key
+  exchange. Practitioners believed this was safe as long as new key exchange messages were generated
+  for every connection. However, the first step in the number field sieve-the most efficient
+  algorithm for breaking a Diffie-Hellman connection-is dependent only on this prime.
+
+  A nation-state can break a 1024-bit prime.","Checks the supported KEX algorithms of the remote SSH server.
+
+  Currently weak KEX algorithms are defined as the following:
+
+  - non-elliptic-curve Diffie-Hellmann (DH) KEX algorithms with 1024-bit MODP group / prime
+
+  - ephemerally generated key exchange groups uses SHA-1
+
+  - using RSA 1024-bit modulus key
+Details:
+Weak Key Exchange (KEX) Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.150713)
+Version used: 2024-06-14T05:05:48Z
+","Product: cpe:/a:ietf:secure_shell_protocol
+Method: SSH Protocol Algorithms Supported
+(OID: 1.3.6.1.4.1.25623.1.0.105565)
+","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,5.3,Medium,80,"Mitigation","Weak Host Key Algorithm(s) (SSH)","The remote SSH server is configured to allow / support weak host
+  key algorithm(s).","The remote SSH server supports the following weak host key algorithm(s):
+
+host key algorithm | Description
+-----------------------------------------------------------------------------------------
+ssh-dss            | Digital Signature Algorithm (DSA) / Digital Signature Standard (DSS)
+",1.3.6.1.4.1.25623.1.0.117687,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,92eceb10-5cb3-4613-860b-a11090830b8f,"","Disable the reported weak host key algorithm(s).","","","Checks the supported host key algorithms of the remote SSH
+  server.
+
+  Currently weak host key algorithms are defined as the following:
+
+  - ssh-dss: Digital Signature Algorithm (DSA) / Digital Signature Standard (DSS)
+Details:
+Weak Host Key Algorithm(s) (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.117687)
+Version used: 2024-06-14T05:05:48Z
+","Product: cpe:/a:ietf:secure_shell_protocol
+Method: SSH Protocol Algorithms Supported
+(OID: 1.3.6.1.4.1.25623.1.0.105565)
+","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,80,tcp,4.3,Medium,99,"VendorFix","Apache HTTP Server httpOnly Cookie Information Disclosure Vulnerability","Apache HTTP Server is prone to a cookie information disclosure vulnerability.","Vulnerability was detected according to the Vulnerability Detection Method.",1.3.6.1.4.1.25623.1.0.902830,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,0a649c60-a0d6-46c5-801a-a5fcc3af4445,"Successful exploitation will allow attackers to obtain sensitive information
+  that may aid in further attacks.","Update to Apache HTTP Server version 2.2.22 or later.","Apache HTTP Server versions 2.2.0 through 2.2.21.","The flaw is due to an error within the default error response for
+  status code 400 when no custom ErrorDocument is configured, which can be
+  exploited to expose 'httpOnly' cookies.","
+Details:
+Apache HTTP Server 'httpOnly' Cookie Information Disclosure Vulnerability
+(OID: 1.3.6.1.4.1.25623.1.0.902830)
+Version used: 2026-02-24T05:57:09Z
+","Product: cpe:/a:apache:http_server:2.2.8
+Method: Apache HTTP Server Detection Consolidation
+(OID: 1.3.6.1.4.1.25623.1.0.117232)
+","","DFN-CERT-2015-0082,DFN-CERT-2014-1592,DFN-CERT-2014-0635,DFN-CERT-2013-1307,DFN-CERT-2012-1276,DFN-CERT-2012-1112,DFN-CERT-2012-0928,DFN-CERT-2012-0758,DFN-CERT-2012-0744,DFN-CERT-2012-0568,DFN-CERT-2012-0425,DFN-CERT-2012-0424,DFN-CERT-2012-0387,DFN-CERT-2012-0343,DFN-CERT-2012-0332,DFN-CERT-2012-0306,DFN-CERT-2012-0264,DFN-CERT-2012-0203,DFN-CERT-2012-0188,CB-K15/0080,CB-K14/1505,CB-K14/0608",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,4.3,Medium,80,"Mitigation","Weak Encryption Algorithm(s) Supported (SSH)","The remote SSH server is configured to allow / support weak
+  encryption algorithm(s).","The remote SSH server supports the following weak client-to-server encryption algorithm(s):
+
+3des-cbc
+aes128-cbc
+aes192-cbc
+aes256-cbc
+arcfour
+arcfour128
+arcfour256
+blowfish-cbc
+cast128-cbc
+rijndael-cbc@lysator.liu.se
+
+
+The remote SSH server supports the following weak server-to-client encryption algorithm(s):
+
+3des-cbc
+aes128-cbc
+aes192-cbc
+aes256-cbc
+arcfour
+arcfour128
+arcfour256
+blowfish-cbc
+cast128-cbc
+rijndael-cbc@lysator.liu.se
+",1.3.6.1.4.1.25623.1.0.105611,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,88b45728-f597-4510-9951-d6c95febab5b,"","Disable the reported weak encryption algorithm(s).","","'- The 'arcfour' cipher is the Arcfour stream cipher with 128-bit
+  keys. The Arcfour cipher is believed to be compatible with the RC4 cipher [SCHNEIER]. Arcfour
+  (and RC4) has problems with weak keys, and should not be used anymore.
+
+  - The 'none' algorithm specifies that no encryption is to be done. Note that this method provides
+  no confidentiality protection, and it is NOT RECOMMENDED to use it.
+
+  - A vulnerability exists in SSH messages that employ CBC mode that may allow an attacker to
+  recover plaintext from a block of ciphertext.","Checks the supported encryption algorithms (client-to-server
+  and server-to-client) of the remote SSH server.
+
+  Currently weak encryption algorithms are defined as the following:
+
+  - Arcfour (RC4) cipher based algorithms
+
+  - 'none' algorithm
+
+  - CBC mode cipher based algorithms
+Details:
+Weak Encryption Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.105611)
+Version used: 2024-06-14T05:05:48Z
+","Product: cpe:/a:ietf:secure_shell_protocol
+Method: SSH Protocol Algorithms Supported
+(OID: 1.3.6.1.4.1.25623.1.0.105565)
+","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,2.6,Low,80,"Mitigation","Weak MAC Algorithm(s) Supported (SSH)","The remote SSH server is configured to allow / support weak MAC
+  algorithm(s).","The remote SSH server supports the following weak client-to-server MAC algorithm(s):
+
+hmac-md5
+hmac-md5-96
+hmac-sha1-96
+umac-64@openssh.com
+
+
+The remote SSH server supports the following weak server-to-client MAC algorithm(s):
+
+hmac-md5
+hmac-md5-96
+hmac-sha1-96
+umac-64@openssh.com
+",1.3.6.1.4.1.25623.1.0.105610,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,30bf63b2-5eb6-416f-a12f-06cdad483361,"","Disable the reported weak MAC algorithm(s).","","","Checks the supported MAC algorithms (client-to-server and
+  server-to-client) of the remote SSH server.
+
+  Currently weak MAC algorithms are defined as the following:
+
+  - MD5 based algorithms
+
+  - 96-bit based algorithms
+
+  - 64-bit based algorithms
+
+  - 'none' algorithm
+Details:
+Weak MAC Algorithm(s) Supported (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.105610)
+Version used: 2024-06-14T05:05:48Z
+","Product: cpe:/a:ietf:secure_shell_protocol
+Method: SSH Protocol Algorithms Supported
+(OID: 1.3.6.1.4.1.25623.1.0.105565)
+","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,2.6,Low,80,"Mitigation","TCP Timestamps Information Disclosure","The remote host implements TCP timestamps and therefore allows
+  to compute the uptime.","It was detected that the host implements RFC1323/RFC7323.
+
+The following timestamps were retrieved with a delay of 1 seconds in-between:
+Packet 1: 3141499736
+Packet 2: 3141500848
+",1.3.6.1.4.1.25623.1.0.80091,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,77249978-123d-415e-b43a-3a9ec948bd21,"A side effect of this feature is that the uptime of the remote
+  host can sometimes be computed.","To disable TCP timestamps on linux add the line
+  'net.ipv4.tcp_timestamps = 0' to /etc/sysctl.conf. Execute 'sysctl -p' to apply the settings at
+  runtime.
+
+  To disable TCP timestamps on Windows execute 'netsh int tcp set global timestamps=disabled'
+
+  Starting with Windows Server 2008 and Vista, the timestamp can not be completely disabled.
+
+  The default behavior of the TCP/IP stack on this Systems is to not use the Timestamp options when
+  initiating TCP connections, but use them if the TCP peer that is initiating communication includes
+  them in their synchronize (SYN) segment.
+
+  See the references for more information.","TCP implementations that implement RFC1323/RFC7323.","The remote host implements TCP timestamps, as defined by
+  RFC1323/RFC7323.","Special IP packets are forged and sent with a little delay in
+  between to the target IP. The responses are searched for a timestamps. If found, the timestamps
+  are reported.
+Details:
+TCP Timestamps Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.80091)
+Version used: 2023-12-15T16:10:08Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,2.1,Low,80,"Mitigation","ICMP Timestamp Reply Information Disclosure","The remote host responded to an ICMP timestamp request.","The following response / ICMP packet has been received:
+- ICMP Type: 14
+- ICMP Code: 0
+",1.3.6.1.4.1.25623.1.0.103190,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,548047b2-d84b-429e-ac32-3ca8ff2f4969,"This information could theoretically be used to exploit weak
+  time-based random number generators in other services.","Various mitigations are possible:
+
+  - Disable the support for ICMP timestamp on the remote host completely
+
+  - Protect the remote host by a firewall, and block ICMP packets passing through the firewall in
+  either direction (either completely or only for untrusted networks)","","The Timestamp Reply is an ICMP message which replies to a
+  Timestamp message. It consists of the originating timestamp sent by the sender of the Timestamp as
+  well as a receive timestamp and a transmit timestamp.","Sends an ICMP Timestamp (Type 13) request and checks if a
+  Timestamp Reply (Type 14) is received.
+Details:
+ICMP Timestamp Reply Information Disclosure
+(OID: 1.3.6.1.4.1.25623.1.0.103190)
+Version used: 2025-01-21T05:37:33Z
+","","","DFN-CERT-2014-0658,CB-K15/1514,CB-K14/0632",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","CPE Inventory","This routine uses information collected by other routines about
+  CPE identities of operating systems, services and applications detected during the scan.
+
+  Note: Some CPEs for specific products might show up twice or more in the output. Background:
+
+  After a product got renamed or a specific vendor was acquired by another one it might happen that
+  a product gets a new CPE within the NVD CPE Dictionary but older entries are kept with the older
+  CPE.","172.19.0.2|cpe:/a:apache:http_server:2.2.8
+172.19.0.2|cpe:/a:ietf:secure_shell_protocol:2.0
+172.19.0.2|cpe:/a:openbsd:openssh:4.7p1
+172.19.0.2|cpe:/a:php:php:5.2.4
+172.19.0.2|cpe:/a:portmap:portmap
+172.19.0.2|cpe:/a:samba:samba:3.0.20
+172.19.0.2|cpe:/o:canonical:ubuntu_linux:8.04
+
+",1.3.6.1.4.1.25623.1.0.810002,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,8b1542cb-0507-4c63-ac81-1b20cdf4f5e7,"","","","","
+Details:
+CPE Inventory
+(OID: 1.3.6.1.4.1.25623.1.0.810002)
+Version used: 2022-07-27T10:11:28Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,80,"","SMB/CIFS Server Detection","This script detects whether port 445 and 139 are open and
+  if they are running a CIFS/SMB server.","A CIFS server is running on this port
+",1.3.6.1.4.1.25623.1.0.11011,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,eda58eea-dd35-428b-b62c-daa8adc31a96,"","","","","
+Details:
+SMB/CIFS Server Detection
+(OID: 1.3.6.1.4.1.25623.1.0.11011)
+Version used: 2023-08-01T13:29:10Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,139,tcp,0.0,Log,80,"","SMB/CIFS Server Detection","This script detects whether port 445 and 139 are open and
+  if they are running a CIFS/SMB server.","A SMB server is running on this port
+",1.3.6.1.4.1.25623.1.0.11011,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,65ce5359-c0f0-46c9-93a1-a26fd9471dec,"","","","","
+Details:
+SMB/CIFS Server Detection
+(OID: 1.3.6.1.4.1.25623.1.0.11011)
+Version used: 2023-08-01T13:29:10Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,97,"","SMB log in","This script attempts to logon into the remote host using
+  login/password credentials.","It was possible to log into the remote host using the SMB protocol.
+",1.3.6.1.4.1.25623.1.0.10394,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,62574044-e22f-4524-8d4d-b1f3e9f2bccf,"","","","","
+Details:
+SMB log in
+(OID: 1.3.6.1.4.1.25623.1.0.10394)
+Version used: 2026-10-09T05:51:24Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,137,udp,0.0,Log,80,"","Using NetBIOS to retrieve information from a SMB host","This script is using NetBIOS (port UDP:137) to retrieve
+  information from a SMB host.","The following 5 NetBIOS names have been gathered :
+ METASPLOITABLE  = Computer name
+ METASPLOITABLE  = This is the computer name registered for workstation services by a WINS client.
+ METASPLOITABLE  = This is the current logged in user registered for this workstation.
+ WORKGROUP       = Workgroup / Domain name
+ WORKGROUP       = Workgroup / Domain name (part of the Browser elections)
+
+This SMB server seems to be a SAMBA server (this is not a security risk, this is for your information). This can be told because this server claims to have a null MAC address.
+
+If you do not want to allow everyone to find the NetBIOS name of your computer, you should filter incoming traffic to this port.
+",1.3.6.1.4.1.25623.1.0.10150,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,fc974d13-c69a-4d7e-b8b2-6c42ae0a565f,"","","","","
+Details:
+Using NetBIOS to retrieve information from a SMB host
+(OID: 1.3.6.1.4.1.25623.1.0.10150)
+Version used: 2026-06-12T07:09:59Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,95,"","SMB NativeLanMan","It is possible to extract OS, domain and SMB server information
+  from the Session Setup AndX Response packet which is generated during NTLM authentication.","Detected Samba
+
+Version:       3.0.20
+Location:      445/tcp
+CPE:           cpe:/a:samba:samba:3.0.20
+
+Concluded from version/product identification result:
+Samba 3.0.20-Debian
+
+Extra information:
+Detected SMB workgroup: WORKGROUP
+Detected SMB server: Samba 3.0.20-Debian
+
+",1.3.6.1.4.1.25623.1.0.102011,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,119c22db-2cf7-4383-94f6-313941f1a8c8,"","","","","
+Details:
+SMB NativeLanMan
+(OID: 1.3.6.1.4.1.25623.1.0.102011)
+Version used: 2026-07-30T06:26:28Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,95,"","SMB NativeLanMan","It is possible to extract OS, domain and SMB server information
+  from the Session Setup AndX Response packet which is generated during NTLM authentication.","Detected SMB workgroup: WORKGROUP
+Detected SMB server: Samba 3.0.20-Debian
+Detected OS: Debian GNU/Linux
+
+",1.3.6.1.4.1.25623.1.0.102011,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,70e8f45d-3652-48ee-b8e1-b4581a039913,"","","","","
+Details:
+SMB NativeLanMan
+(OID: 1.3.6.1.4.1.25623.1.0.102011)
+Version used: 2026-07-30T06:26:28Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,0.0,Log,80,"","SSH Server type and version","This detects the SSH Server's type and version by connecting to
+  the server and processing the buffer received.","Remote SSH server banner: SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
+Remote SSH supported authentication: none,password,publickey,hostbased,keyboard-interactive
+Remote SSH text/login banner: (not available)
+
+This is probably (a):
+
+- OpenSSH
+
+Concluded from remote connection attempt with credentials:
+
+Login:    OpenVASVT
+Password: OpenVASVT
+",1.3.6.1.4.1.25623.1.0.10267,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,6f2d5294-6dda-4866-b908-66315002644d,"","","","This information gives potential attackers additional
+  information about the system they are attacking. Versions and Types should be omitted where
+  possible.","
+Details:
+SSH Server type and version
+(OID: 1.3.6.1.4.1.25623.1.0.10267)
+Version used: 2026-06-04T07:09:46Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","OpenSSH Detection Consolidation","Consolidation of OpenSSH detections.","Detected OpenSSH Server
+
+Version:       4.7p1
+Location:      22/tcp
+CPE:           cpe:/a:openbsd:openssh:4.7p1
+
+Concluded from version/product identification result:
+SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
+",1.3.6.1.4.1.25623.1.0.108577,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,b73eeedb-1f40-4b16-8a6c-3d48f1635b88,"","","","","
+Details:
+OpenSSH Detection Consolidation
+(OID: 1.3.6.1.4.1.25623.1.0.108577)
+Version used: 2024-12-13T05:05:32Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,0.0,Log,95,"","SSH Protocol Versions Supported","Identification of SSH protocol versions supported by the remote
+  SSH Server. Also reads the corresponding fingerprints from the service.","The remote SSH Server supports the following SSH Protocol Versions:
+1.99
+2.0
+",1.3.6.1.4.1.25623.1.0.100259,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,56d552b5-c163-4c15-ac8e-2cf89df546ad,"","","","","The following versions are tried: 1.33, 1.5, 1.99 and 2.0.
+Details:
+SSH Protocol Versions Supported
+(OID: 1.3.6.1.4.1.25623.1.0.100259)
+Version used: 2024-06-17T08:31:37Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,0.0,Log,80,"","SSH Protocol Algorithms Supported","This script detects which algorithms are supported by the remote
+  SSH service.","The following options are supported by the remote SSH service:
+
+kex_algorithms:
+diffie-hellman-group-exchange-sha256,diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+
+server_host_key_algorithms:
+ssh-rsa,ssh-dss
+
+encryption_algorithms_client_to_server:
+aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,arcfour128,arcfour256,arcfour,aes192-cbc,aes256-cbc,rijndael-cbc@lysator.liu.se,aes128-ctr,aes192-ctr,aes256-ctr
+
+encryption_algorithms_server_to_client:
+aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,arcfour128,arcfour256,arcfour,aes192-cbc,aes256-cbc,rijndael-cbc@lysator.liu.se,aes128-ctr,aes192-ctr,aes256-ctr
+
+mac_algorithms_client_to_server:
+hmac-md5,hmac-sha1,umac-64@openssh.com,hmac-ripemd160,hmac-ripemd160@openssh.com,hmac-sha1-96,hmac-md5-96
+
+mac_algorithms_server_to_client:
+hmac-md5,hmac-sha1,umac-64@openssh.com,hmac-ripemd160,hmac-ripemd160@openssh.com,hmac-sha1-96,hmac-md5-96
+
+compression_algorithms_client_to_server:
+none,zlib@openssh.com
+
+compression_algorithms_server_to_client:
+none,zlib@openssh.com
+",1.3.6.1.4.1.25623.1.0.105565,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,93253832-c3bc-4a3a-98f7-3abaee4e4734,"","","","","
+Details:
+SSH Protocol Algorithms Supported
+(OID: 1.3.6.1.4.1.25623.1.0.105565)
+Version used: 2026-12-09T05:41:46Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","Apache HTTP Server Detection Consolidation","Consolidation of Apache HTTP Server detections.","Detected Apache HTTP Server
+
+Version:       2.2.8
+Location:      80/tcp
+CPE:           cpe:/a:apache:http_server:2.2.8
+
+Concluded from version/product identification result:
+Server: Apache/2.2.8 (Ubuntu)
+",1.3.6.1.4.1.25623.1.0.117232,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,8901b0e4-c4da-4dde-8905-c69c1a51588d,"","","","","
+Details:
+Apache HTTP Server Detection Consolidation
+(OID: 1.3.6.1.4.1.25623.1.0.117232)
+Version used: 2024-03-08T15:37:10Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,0.0,Log,80,"Mitigation","PQC Key Exchange (KEX) Algorithm(s) Missing (SSH)","The remote SSH server is configured to NOT allow / support at
+  least ONE Post-Quantum Cryptography (PQC) key exchange (KEX) algorithm(s).","The remote SSH server is NOT supporting at least ONE PQC KEX algorithm.
+",1.3.6.1.4.1.25623.1.0.119214,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,1d3cc47c-d2bc-4d10-b1d0-f1200e558890,"The connection may be vulnerable to 'store now, decrypt later'
+  attacks.","Update the remote SSH server to a version supporting PQC KEX
+  algorithms (e.g. OpenSSH 8.9 or later) and enable relevant PQC KEX algorithms accordingly.
+
+  Please see the references/manual of the remote SSH server and/or contact the vendor of it for more
+  support.","","","Checks the (previously collected) supported KEX algorithms of
+  the remote SSH server.
+
+  Currently the following PQC KEX algorithms are defined / getting used for this check:
+
+  - sntrup761x25519-sha512@openssh.com
+
+  - sntrup761x25519-sha512
+
+  - mlkem768x25519-sha256
+
+  - sntrup4591761x25519-sha512@tinyssh.org
+
+  - ecdh-nistp256-kyber-512r3-sha256-d00@openquantumsafe.org
+
+  - ecdh-nistp384-kyber-768r3-sha384-d00@openquantumsafe.org
+
+  - ecdh-nistp521-kyber-1024r3-sha512-d00@openquantumsafe.org
+
+  - x25519-kyber-512r3-sha256-d00@amazon.com
+
+  - mlkem1024nistp384-sha384
+
+  - mlkem768nistp256-sha256
+
+  - curve25519-frodokem1344-sha512@ssh.com
+
+  - ecdh-nistp521-kyber1024-sha512@ssh.com
+Details:
+PQC Key Exchange (KEX) Algorithm(s) Missing (SSH)
+(OID: 1.3.6.1.4.1.25623.1.0.119214)
+Version used: 2026-12-09T05:41:46Z
+","Product: cpe:/a:ietf:secure_shell_protocol
+Method: SSH Protocol Algorithms Supported
+(OID: 1.3.6.1.4.1.25623.1.0.105565)
+","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,80,tcp,0.0,Log,80,"","HTTP Server type and version","This script detects and reports the HTTP Server's banner
+  which might provide the type and version of it.","The remote HTTP Server banner is:
+
+Server: Apache/2.2.8 (Ubuntu)
+",1.3.6.1.4.1.25623.1.0.10107,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,91b82da2-b00a-4f8e-9895-e2e49f92b43b,"","","","","
+Details:
+HTTP Server type and version
+(OID: 1.3.6.1.4.1.25623.1.0.10107)
+Version used: 2023-08-01T13:29:10Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,80,tcp,0.0,Log,80,"","HTTP Server Banner Enumeration","This script tries to detect / enumerate different HTTP server
+  banner (e.g. from a frontend, backend or proxy server) by sending various different HTTP requests
+  (valid and invalid ones).","It was possible to enumerate the following HTTP server banner(s):
+
+Server banner                       | Enumeration technique
+------------------------------------------------------------------------------------------------------
+Server: Apache/2.2.8 (Ubuntu)       | Invalid HTTP 00.5 GET request (non-existent HTTP version) to '/'
+X-Powered-By: PHP/5.2.4-2ubuntu5.10 | Invalid HTTP 00.5 GET request (non-existent HTTP version) to '/'
+",1.3.6.1.4.1.25623.1.0.108708,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,aa0db728-5955-4f42-929d-6fb8c8c811c4,"","","","","
+Details:
+HTTP Server Banner Enumeration
+(OID: 1.3.6.1.4.1.25623.1.0.108708)
+Version used: 2025-01-31T15:39:24Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,80,"","SMBv1 Enabled - Active Check","The host has enabled SMBv1 for the SMB Server.","SMBv1 is enabled for the SMB Server
+",1.3.6.1.4.1.25623.1.0.140151,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,7a497a57-e359-448d-baa4-f7f2d1eb03c7,"","","","","Checks if SMBv1 is enabled for the SMB Server based on the
+  information provided by the following VT:
+
+  - SMB Remote Version Detection (OID: 1.3.6.1.4.1.25623.1.0.807830).
+Details:
+SMBv1 Enabled - Active Check
+(OID: 1.3.6.1.4.1.25623.1.0.140151)
+Version used: 2026-10-08T05:49:09Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","PHP Detection Consolidation","Consolidation of PHP detections.","Detected PHP
+
+Version:       5.2.4
+Location:      80/tcp
+CPE:           cpe:/a:php:php:5.2.4
+
+Concluded from version/product identification result:
+X-Powered-By: PHP/5.2.4-2ubuntu5.10
+
+Concluded from version/product identification location:
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/
+",1.3.6.1.4.1.25623.1.0.171722,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,d19ec39c-0118-4f14-aeed-343315e7dd00,"","","","","
+Details:
+PHP Detection Consolidation
+(OID: 1.3.6.1.4.1.25623.1.0.171722)
+Version used: 2025-09-24T05:39:03Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","OS Detection Consolidation and Reporting","This script consolidates the OS information detected by several
+  VTs and tries to find the best matching OS.
+
+  Furthermore it reports all previously collected information leading to this best matching OS. It
+  also reports possible additional information which might help to improve the OS detection.
+
+  If any of this information is wrong or could be improved please consider to report these to the
+  referenced community forum.","Best matching OS:
+
+OS:           Ubuntu 8.04
+Version:      8.04
+CPE:          cpe:/o:canonical:ubuntu_linux:8.04
+Found by VT:  1.3.6.1.4.1.25623.1.0.105586 (Operating System (OS) Detection (SSH Banner))
+Concluded from SSH banner on port 22/tcp: SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
+Setting key ""Host/runs_unixoide"" based on this information
+
+Other OS detections (in order of reliability):
+
+OS:           Debian GNU/Linux
+CPE:          cpe:/o:debian:debian_linux
+Found by VT:  1.3.6.1.4.1.25623.1.0.102011 (SMB NativeLanMan)
+Concluded from SMB/Samba banner on port 445/tcp: 
+OS String:  Unix
+SMB String: Samba 3.0.20-Debian
+
+OS:           Ubuntu 8.04
+Version:      8.04
+CPE:          cpe:/o:canonical:ubuntu_linux:8.04
+Found by VT:  1.3.6.1.4.1.25623.1.0.111067 (Operating System (OS) Detection (HTTP))
+Concluded from PHP Server banner on port 80/tcp: X-Powered-By: PHP/5.2.4-2ubuntu5.10
+
+OS:           Ubuntu 8.04
+Version:      8.04
+CPE:          cpe:/o:canonical:ubuntu_linux:8.04
+Found by VT:  1.3.6.1.4.1.25623.1.0.111067 (Operating System (OS) Detection (HTTP))
+Concluded from HTTP Server banner on port 80/tcp: Server: Apache/2.2.8 (Ubuntu)
+
+OS:           Linux/Unix
+CPE:          cpe:/o:linux:kernel
+Found by VT:  1.3.6.1.4.1.25623.1.0.10150 (Using NetBIOS to retrieve information from a SMB host)
+Concluded from NetBIOS information on port 137/udp: null MAC address of a Samba server
+
+
+",1.3.6.1.4.1.25623.1.0.105937,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,a3bf05a2-e48b-4950-b311-9baf66887879,"","","","","
+Details:
+OS Detection Consolidation and Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.105937)
+Version used: 2026-12-09T05:41:46Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,70,"","IP Forwarding Enabled - Active Check","Checks if the remote host has IP forwarding enabled.","It was possible to route a TCP packet through the target host and received an answer which means IP forwarding is enabled.
+",1.3.6.1.4.1.25623.1.0.147205,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,a6e8e3bc-d8b9-4034-907d-396b4ace5d75,"","","","","Sends a crafted Local Link Layer (LLL) frame and checks the
+  response.
+Details:
+IP Forwarding Enabled - Active Check
+(OID: 1.3.6.1.4.1.25623.1.0.147205)
+Version used: 2026-10-08T05:49:09Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,80,tcp,0.0,Log,80,"","HTTP Security Headers Detection","Checks for security-related headers in HTTP responses from the
+  remote web server. The report lists detected headers with their values and missing headers with
+  references and notes.","Missing Headers                   | More Information
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Content-Security-Policy           | https://secure-headers-project.owasp.org/response-headers/#content-security-policy
+Cross-Origin-Embedder-Policy      | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy
+Cross-Origin-Opener-Policy        | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy
+Cross-Origin-Resource-Policy      | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy
+Document-Policy                   | https://wicg.github.io/document-policy/#document-policy-http-header
+Feature-Policy                    | https://secure-headers-project.owasp.org/response-headers/#feature-policy, Note: The Feature Policy header has been renamed to Permissions Policy
+Permissions-Policy                | https://w3c.github.io/webappsec-permissions-policy/#permissions-policy-http-header-field
+Referrer-Policy                   | https://secure-headers-project.owasp.org/response-headers/#referrer-policy
+Sec-Fetch-Dest                    | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest, Note: This is a fetch metadata request header.
+Sec-Fetch-Mode                    | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode, Note: This is a fetch metadata request header.
+Sec-Fetch-Site                    | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site, Note: This is a fetch metadata request header.
+Sec-Fetch-User                    | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User, Note: This is a fetch metadata request header.
+X-Content-Type-Options            | https://secure-headers-project.owasp.org/response-headers/#x-content-type-options
+X-Frame-Options                   | https://secure-headers-project.owasp.org/response-headers/#x-frame-options
+X-Permitted-Cross-Domain-Policies | https://secure-headers-project.owasp.org/response-headers/#x-permitted-cross-domain-policies
+X-XSS-Protection                  | https://secure-headers-project.owasp.org/response-headers/#x-xss-protection, Note: Most major browsers have dropped / deprecated support for this header in 2020.
+",1.3.6.1.4.1.25623.1.0.112081,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,ad6bab19-1cbf-43e5-aa55-dab6c18c8e4a,"","","","","
+Details:
+HTTP Security Headers Detection
+(OID: 1.3.6.1.4.1.25623.1.0.112081)
+Version used: 2026-11-13T15:36:27Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,80,"","SMB Remote Version Detection","Detection of Server Message Block(SMB).
+
+  This script sends SMB Negotiation request and try to get the version from the
+  response.","Only SMBv1 is enabled on remote target
+",1.3.6.1.4.1.25623.1.0.807830,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,c8602630-7e45-4102-a934-34aba4ee02bb,"","","","","
+Details:
+SMB Remote Version Detection
+(OID: 1.3.6.1.4.1.25623.1.0.807830)
+Version used: 2023-07-26T05:05:09Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","Traceroute","Collect information about the network route and
+  network distance between the scanner host and the target host.","Network route from scanner (172.19.0.14) to target (172.19.0.2):
+
+172.19.0.14
+172.19.0.2
+
+Network distance between scanner and target: 2
+",1.3.6.1.4.1.25623.1.0.51662,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,11845a17-258f-497c-9492-18a6d7253cfd,"","","","For internal networks, the distances are usually
+  small, often less than 4 hosts between scanner and target. For public targets the
+  distance is greater and might be 10 hosts or more.","A combination of the protocols ICMP and TCP is used
+  to determine the route. This method is applicable for IPv4 only and it is also known as
+  'traceroute'.
+Details:
+Traceroute
+(OID: 1.3.6.1.4.1.25623.1.0.51662)
+Version used: 2022-10-17T11:13:19Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,80,"","Microsoft SMB Signing Disabled","Checks if SMB Signing is disabled at the remote SMB server.","SMB Signing is disabled at the server.
+",1.3.6.1.4.1.25623.1.0.802726,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,20fa9946-2cbc-4350-b30d-c52b95139897,"","","","","
+Details:
+Microsoft SMB Signing Disabled
+(OID: 1.3.6.1.4.1.25623.1.0.802726)
+Version used: 2026-04-28T06:28:06Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,80,tcp,0.0,Log,80,"","Web Application Scanning Consolidation / Info Reporting","The script consolidates and reports various information for web
+  application (formerly called 'CGI') scanning.
+
+  This information is based on the following scripts / settings:
+
+  - HTTP-Version Detection (OID: 1.3.6.1.4.1.25623.1.0.100034)
+
+  - No 404 check (OID: 1.3.6.1.4.1.25623.1.0.10386)
+
+  - Web mirroring / webmirror.nasl (OID: 1.3.6.1.4.1.25623.1.0.10662)
+
+  - Directory Scanner / DDI_Directory_Scanner.nasl (OID: 1.3.6.1.4.1.25623.1.0.11032)
+
+  - The configured 'cgi_path' within the 'Scanner Preferences' of the scan config in use
+
+  - The configured 'Enable CGI scanning', 'Enable generic web application scanning' and
+  'Add historic /scripts and /cgi-bin to directories for CGI scanning' within the
+  'Global variable settings' of the scan config in use
+
+  If you think any of this information is wrong please report it to the referenced community
+  forum.","The Hostname/IP ""greenbone-community-edition-metasploitable-1.greenbone-community-edition_default"" was used to access the remote host.
+
+Generic web application scanning is disabled for this host via the ""Enable generic web application scanning"" option within the ""Global variable settings"" of the scan config in use.
+
+Requests to this service are done via HTTP/1.1.
+
+This service seems to be able to host PHP scripts.
+
+This service seems to be able to host ASP scripts.
+
+The User-Agent ""Mozilla/5.0 [en] (X11, U; OpenVAS-VT <version replaced>)"" was used to access the remote host.
+
+Historic /scripts and /cgi-bin are not added to the directories used for web application scanning. You can enable this again with the ""Add historic /scripts and /cgi-bin to directories for CGI scanning"" option within the ""Global variable settings"" of the scan config in use.
+
+The following directories were used for web application scanning:
+
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/cgi-bin
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/dav
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/dvwa
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index/ajax
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index/download
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/mutillidae
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/phpMyAdmin
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/test
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/test/testoutput
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/twiki
+
+While this is not, in and of itself, a bug, you should manually inspect these directories to ensure that they are in compliance with company security standards
+
+The following directories were excluded from web application scanning because the ""Regex pattern to exclude directories from CGI scanning"" setting of the VT ""Global variable settings"" (OID: 1.3.6.1.4.1.25623.1.0.12288) for this scan was: ""/(index\.php|image|img|css|js$|js/|javascript|style|theme|icon|jquery|graphic|grafik|picture|bilder|thumbnail|media/|skins?/)""
+
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/icons
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/Home
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/Home/login
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/app_api
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/app_api/proxy
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/app_api/proxy/flow
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/app_api/proxy/flow/api
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/app_api/proxy/flow/api/w
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/app_api/proxy/flow/api/w/nextcloud
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/theming
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/theming/css
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/theming/js
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/apps/theming/theme
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/installer
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/login
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/s
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/wp-json
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/index.php/wp-json/batch
+
+Directory listing/indexing found at:
+
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/test/
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/test/testoutput/
+
+The following CGIs were discovered:
+
+Syntax : cginame (arguments [default value])
+
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/test/ (C=S;O [A] C=N;O [D] C=M;O [A] C=D;O [A] )
+http://greenbone-community-edition-metasploitable-1.greenbone-community-edition_default/test/testoutput/ (C=S;O [A] C=N;O [D] C=M;O [A] C=D;O [A] )
+",1.3.6.1.4.1.25623.1.0.111038,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,a2a8741d-5531-4b36-ba11-228f829e13be,"","","","","
+Details:
+Web Application Scanning Consolidation / Info Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.111038)
+Version used: 2026-02-24T05:57:09Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,80,"","SMB Login Successful For Authenticated Checks","It was possible to login using the provided SMB
+  credentials. Hence authenticated checks are enabled.","Vulnerability was detected according to the Vulnerability Detection Method.",1.3.6.1.4.1.25623.1.0.108539,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,ae70c8e5-dfa1-4672-98fb-b93f99f35a58,"","","","","
+Details:
+SMB Login Successful For Authenticated Checks
+(OID: 1.3.6.1.4.1.25623.1.0.108539)
+Version used: 2023-07-28T16:09:07Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,111,tcp,0.0,Log,80,"","RPC Portmapper Service Detection (TCP)","TCP based detection of an RPC portmapper service.","Detected RPC Portmapper
+
+Location:      111/tcp
+CPE:           cpe:/a:portmap:portmap
+
+Extra information:
+Possible known aliases / names for this product are 'port mapper', 'rpc.portmap', 'portmap' or 'rpcbind'
+",1.3.6.1.4.1.25623.1.0.108090,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,f6456dcf-2867-4214-aac2-c49ad43d13a4,"","","","The RPC portmapper service is an unsecured protocol for Internet
+  facing systems and should only be used on a trusted network segment, otherwise disabled. The
+  software should be patched and configured properly.","
+Details:
+RPC Portmapper Service Detection (TCP)
+(OID: 1.3.6.1.4.1.25623.1.0.108090)
+Version used: 2026-09-11T15:35:37Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,22,tcp,0.0,Log,80,"","Services","This plugin performs service detection.","An ssh server is running on this port
+",1.3.6.1.4.1.25623.1.0.10330,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,9acd9510-3460-4060-8dd6-6d3e9f1cf203,"","","","This plugin attempts to guess which service is running on the
+  remote port(s). For instance, it searches for a web server which could listen on another port than
+  80 or 443 and makes this information available for other check routines.","
+Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.10330)
+Version used: 2025-03-05T05:38:53Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,111,tcp,0.0,Log,80,"","Obtain list of all port mapper registered programs via RPC","This script calls the DUMP RPC on the port mapper, to obtain the
+  list of all registered programs.","These are the registered RPC programs:
+
+RPC program #100000 version 2 'portmapper' (portmap sunrpc rpcbind) on port 111/TCP
+
+RPC program #100003 version 2 'nfs' (nfsprog) on port 2049/TCP
+
+RPC program #100003 version 3 'nfs' (nfsprog) on port 2049/TCP
+
+RPC program #100003 version 4 'nfs' (nfsprog) on port 2049/TCP
+
+RPC program #100021 version 1 'nlockmgr' on port 33414/TCP
+
+RPC program #100021 version 3 'nlockmgr' on port 33414/TCP
+
+RPC program #100021 version 4 'nlockmgr' on port 33414/TCP
+
+RPC program #100024 version 1 'status' on port 42939/TCP
+
+RPC program #100005 version 1 'mountd' (mount showmount) on port 50419/TCP
+
+RPC program #100005 version 2 'mountd' (mount showmount) on port 50419/TCP
+
+RPC program #100005 version 3 'mountd' (mount showmount) on port 50419/TCP
+
+RPC program #100003 version 2 'nfs' (nfsprog) on port 2049/UDP
+
+RPC program #100003 version 3 'nfs' (nfsprog) on port 2049/UDP
+
+RPC program #100003 version 4 'nfs' (nfsprog) on port 2049/UDP
+
+RPC program #100024 version 1 'status' on port 49024/UDP
+
+RPC program #100021 version 1 'nlockmgr' on port 58022/UDP
+
+RPC program #100021 version 3 'nlockmgr' on port 58022/UDP
+
+RPC program #100021 version 4 'nlockmgr' on port 58022/UDP
+
+RPC program #100005 version 1 'mountd' (mount showmount) on port 58275/UDP
+
+RPC program #100005 version 2 'mountd' (mount showmount) on port 58275/UDP
+
+RPC program #100005 version 3 'mountd' (mount showmount) on port 58275/UDP
+",1.3.6.1.4.1.25623.1.0.11111,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,825d737d-c597-4f9a-9795-e3c5b33bf173,"","","","","
+Details:
+Obtain list of all port mapper registered programs via RPC
+(OID: 1.3.6.1.4.1.25623.1.0.11111)
+Version used: 2023-09-08T05:06:21Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,80,tcp,0.0,Log,80,"","Services","This plugin performs service detection.","A web server is running on this port
+",1.3.6.1.4.1.25623.1.0.10330,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,86dd26ef-7a14-4ebd-8f5a-45006027b9f5,"","","","This plugin attempts to guess which service is running on the
+  remote port(s). For instance, it searches for a web server which could listen on another port than
+  80 or 443 and makes this information available for other check routines.","
+Details:
+Services
+(OID: 1.3.6.1.4.1.25623.1.0.10330)
+Version used: 2025-03-05T05:38:53Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,445,tcp,0.0,Log,80,"","Microsoft Windows SMB Accessible Shares","The script detects the Windows SMB Accessible Shares and sets the
+  result into KB.","The following shares were found
+IPC$
+
+",1.3.6.1.4.1.25623.1.0.902425,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,d9d50ab1-9bbd-49af-aa8d-6487afefe1a6,"","","","","
+Details:
+Microsoft Windows SMB Accessible Shares
+(OID: 1.3.6.1.4.1.25623.1.0.902425)
+Version used: 2026-03-18T05:59:10Z
+","","","",""
+172.19.0.2,greenbone-community-edition-metasploitable-1.greenbone-community-edition_default,,,0.0,Log,80,"","Hostname Determination Reporting","The script reports information on how the hostname of the target
+  was determined.","Hostname determination for IP 172.19.0.2:
+
+Hostname|Source
+greenbone-community-edition-metasploitable-1.greenbone-community-edition_default|Reverse-DNS
+",1.3.6.1.4.1.25623.1.0.108449,"",9b108b00-4c0e-4ea2-9b3c-1d4f91144db0,"Metasploitable2 - rescan after remediation",2026-12-14T10:24:42Z,aa128b73-cda0-4925-aad7-eb368274c62f,"","","","","
+Details:
+Hostname Determination Reporting
+(OID: 1.3.6.1.4.1.25623.1.0.108449)
+Version used: 2022-07-27T10:11:28Z
+","","","",""

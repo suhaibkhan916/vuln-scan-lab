@@ -54,3 +54,16 @@ Checked with `netstat -tln` inside the container. On first start:
 `21 22 23 25 80 111 139 445 512 513 514 1099 1524 2121 3306 3632 5432 5900 6000 6667 6697 8009 8180 8787`, plus two high RPC ports.
 
 After the Docker restarts, VNC (5900), X11 (6000), AJP (8009) and Tomcat (8180) didn't come back up, and I didn't notice until after the final scan. So those four aren't in the report. It's listed under the scan's limits in the triage.
+
+## Remediation (14 Dec 2026)
+
+I rebuilt the lab from scratch for the rescan, since I'd deleted the Greenbone volumes after the first scan to get my disk back. The feed load took about an hour again and free space on C: went from 33 GB to 13 GB.
+
+`lab/remediate.sh` runs inside the Metasploitable container as root. Problems I hit:
+
+- Ubuntu 8.04's GNU sed is too old for `sed -E`. Every edit using it failed silently, so the first run stopped services but didn't change any config. Switched to `sed -r`.
+- Disabling `dav` and `dav_fs` left `dav_lock` loaded, and the site config still had `DAV On`, so Apache refused to start. I disabled all three modules and commented out the directive.
+- The PHP-CGI rewrite rule did nothing at first. On Apache 2.2 rewrite rules in `conf.d` don't apply inside a VirtualHost, and this site opens with `<VirtualHost *>`, not `*:80`. I moved the rule into its own file and included it from inside the VirtualHost. `?-s` and `?%2ds` both return 403 now, and normal query strings still work.
+- My first test of the rule said `%2d` still got through. It was my test, not the rule: `printf` was eating `%2d` as a format code.
+
+After the script, `netstat -tln` showed only 22, 80, 111, 139 and 445 listening on the network, with MySQL and PostgreSQL on localhost.

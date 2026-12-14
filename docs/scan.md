@@ -52,3 +52,20 @@ The PDF and CSV come back base64 encoded inside the XML response, so they need t
 ## Why unauthenticated
 
 An unauthenticated scan shows what an attacker on the same network sees without any foothold. It misses local package vulnerabilities that an authenticated (SSH) scan would catch, so the real exposure of this box is worse than the report shows. On Metasploitable that hardly matters, since the network-facing problems are bad enough on their own.
+
+## Rescan after remediation (14 Dec 2026)
+
+Same scan config clone, port list, alive test and scanner as above. Docker had put the network on a new subnet again, so the target was `172.19.0.2` this time. I checked it with `docker inspect` before creating the target.
+
+```bash
+docker compose exec -T metasploitable sh < remediate.sh
+docker compose exec -T metasploitable netstat -tln
+```
+
+The second command should only show 22, 80, 111, 139 and 445 on all interfaces, with 3306 and 5432 on 127.0.0.1. Then create the target and task as above and export with:
+
+```bash
+python export_report.py REPORT_ID ../reports after-2026-12-14
+```
+
+The feed was newer for the rescan (VT feed version 202612140553), so some check results can differ slightly from the first scan. I compared the two CSVs and every finding in the after report was already in the before report.

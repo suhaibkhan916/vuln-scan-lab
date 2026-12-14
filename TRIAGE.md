@@ -1,6 +1,8 @@
 # Triage: Metasploitable 2 (172.18.0.16)
 
-Scan: OpenVAS 23.51 (Greenbone Community Feed), Full and fast with Nmap port discovery, unauthenticated. Run 1 Nov 2026, 17:00 to 17:36 UTC. Full output in [`reports/`](reports/).
+Scan: OpenVAS 23.51 (Greenbone Community Feed), Full and fast with Nmap port discovery, unauthenticated. Run 1 Nov 2026, 17:00 to 17:36 UTC. Full output in [`reports/before-2026-11-01.*`](reports/).
+
+Update 14 Dec 2026: fixes applied and checked with a rescan. See [Before and after](#before-and-after) and the tracker at the bottom.
 
 OpenVAS reported 66 findings above log level: **10 critical, 11 high, 39 medium, 6 low**, across 23 open ports. Most of that is noise around the same handful of root causes, so I grouped the findings by root cause and ranked them by what an attacker on the network could actually do, not just by CVSS.
 
@@ -36,22 +38,42 @@ Items 1 to 7 each give a remote shell with no credentials. On a real network I'd
 - Unauthenticated, so local package vulnerabilities aren't covered. The real count is higher.
 - Tomcat (8180), VNC (5900), X11 (6000) and AJP (8009) weren't running in the container during the final scan, so their known issues (Tomcat manager default creds, VNC password `password`) don't appear here.
 - Version-only findings (QoD 70 to 80) weren't manually verified.
+- For the rescan I stopped Tomcat, VNC/X11 and the Java RMI registry too, so the after scan covers the same services as the before scan (RMI only had a log-level result).
 
 ## Remediation tracker
 
-Also in [`remediation-tracker.csv`](remediation-tracker.csv) so it can be imported into a spreadsheet or ticketing tool. Target dates follow a 7 / 30 / 90 day SLA for critical / high / medium from the scan date. Nothing is fixed yet since the box is a deliberately vulnerable lab target; "verify" means rescan and confirm the finding is gone.
+Also in [`remediation-tracker.csv`](remediation-tracker.csv) so it can be imported into a spreadsheet or ticketing tool. Target dates follow a 7 / 30 / 90 day SLA for critical / high / medium from the scan date.
 
-| ID | Finding (#) | Severity | Action | Target | Status | Verify |
+I applied the fixes on 14 Dec 2026 with [`lab/remediate.sh`](lab/remediate.sh) (one commented block per row) and confirmed them with a rescan the same day. That's after the 8 Nov and 1 Dec targets, so R-01 to R-09 were closed late. A row is only Closed if the rescan no longer reports it. Rows the rescan still flags stay Open with the reason.
+
+| ID | Finding (#) | Severity | What I did | Target | Status | Verified on rescan |
 |---|---|---|---|---|---|---|
-| R-01 | Ingreslock backdoor (1) | Critical | Remove the inetd entry on 1524, then rebuild host | 2026-11-08 | Open | Port 1524 closed on rescan |
-| R-02 | vsftpd backdoor (2) | Critical | Replace vsftpd 2.3.4 with a clean current build, or disable FTP | 2026-11-08 | Open | Backdoor check negative, 6200 closed |
-| R-03 | r-services (3) | Critical | Disable rexec, rlogin, rsh in inetd. Use SSH | 2026-11-08 | Open | 512-514 closed |
-| R-04 | Samba RCE (4) | Critical | Upgrade Samba past 3.0.25, or remove `username map script` | 2026-11-08 | Open | Active check negative |
-| R-05 | DistCC (5) | Critical | Disable distccd, or bind to localhost with `--allow` | 2026-11-08 | Open | 3632 closed |
-| R-06 | dRuby (6) | Critical | Stop the DRb service, or bind to localhost | 2026-11-08 | Open | 8787 closed |
-| R-07 | UnrealIRCd (7) | Critical | Remove the IRC daemon (not needed) | 2026-11-08 | Open | 6667/6697 closed |
-| R-08 | Default credentials (8) | Critical | Change postgres, msfadmin, service, user passwords. Bind PostgreSQL to localhost | 2026-11-08 | Open | Default login checks negative |
-| R-09 | Web apps (9) | High | Remove TWiki, phpinfo.php, WebDAV PUT. Upgrade PHP or drop CGI mode | 2026-12-01 | Open | Web findings gone on rescan |
-| R-10 | OS end of life (10) | High | Rebuild on a supported Ubuntu LTS | 2026-12-01 | Open | OS EOL check negative |
-| R-11 | Cleartext and weak crypto (11) | Medium | Disable Telnet and FTP, TLS 1.2+ only, new 2048-bit certs, modern SSH KEX | 2027-01-30 | Open | SSL/TLS and SSH checks clean |
-| R-12 | Info leaks (12) | Medium | Disable anonymous FTP, VRFY/EXPN, TRACE, directory listing | 2027-01-30 | Open | Checks negative |
+| R-01 | Ingreslock backdoor (1) | Critical | Commented out the `ingreslock` line in `/etc/inetd.conf` | 2026-11-08 | Closed 2026-12-14 (late) | 1524 closed, no finding |
+| R-02 | vsftpd backdoor (2) | Critical | Disabled vsftpd in xinetd and stopped proftpd. Nothing on the box needs FTP | 2026-11-08 | Closed 2026-12-14 (late) | 21, 2121 and 6200 closed, no finding |
+| R-03 | r-services (3) | Critical | Commented out rsh, rlogin and rexec in inetd | 2026-11-08 | Closed 2026-12-14 (late) | 512-514 closed |
+| R-04 | Samba RCE (4) | Critical | Removed `username map script` from `smb.conf` and restarted Samba | 2026-11-08 | Closed 2026-12-14 (late) | Active check negative, 445 still open |
+| R-05 | DistCC (5) | Critical | Stopped distccd, set `STARTDISTCC="false"` | 2026-11-08 | Closed 2026-12-14 (late) | 3632 closed |
+| R-06 | dRuby (6) | Critical | Stopped the DRb service and removed it from `rc.local` | 2026-11-08 | Closed 2026-12-14 (late) | 8787 closed |
+| R-07 | UnrealIRCd (7) | Critical | Stopped UnrealIRCd and removed it from `rc.local` | 2026-11-08 | Closed 2026-12-14 (late) | 6667/6697 closed |
+| R-08 | Default credentials (8) | Critical | Random passwords for msfadmin, postgres, service, user and root, and for the PostgreSQL `postgres` role. PostgreSQL and MySQL bound to 127.0.0.1 | 2026-11-08 | Closed 2026-12-14 (late) | No default-login findings, 3306/5432 not reachable |
+| R-09 | Web apps (9) | High | Removed TWiki, phpinfo.php, `/dav` and the DAV modules, plus Mutillidae, DVWA, TikiWiki and phpMyAdmin. Blocked PHP-CGI query-string arguments (CVE-2012-1823) with a rewrite rule | 2026-12-01 | Closed 2026-12-14 (late) | No high or critical web findings |
+| R-10 | OS end of life (10) | High | Nothing possible in place | 2026-12-01 | Open | Still reported (CVSS 10.0). Needs a rebuild on a supported Ubuntu LTS |
+| R-11 | Cleartext and weak crypto (11) | Medium | Telnet and FTP off, Postfix stopped, PostgreSQL off the network, so the SSL/TLS and cert findings on 25 and 5432 are gone | 2027-01-30 | Open | SSH on 22 still offers weak KEX, host key, cipher and MAC algorithms. OpenSSH 4.7 can't drop them, so this waits for R-10 |
+| R-12 | Info leaks (12) | Medium | Anonymous FTP and SMTP VRFY/EXPN gone with those services. TRACE off (405) and the `/doc` alias removed | 2027-01-30 | Open | Apache httpOnly cookie disclosure (CVE-2012-0053) and TCP/ICMP timestamps still reported. Needs a newer Apache and host firewall rules |
+
+## Before and after
+
+Same scan config, port list and QoD filter (70) both times. The feed was newer for the rescan, so a few checks may differ, but every finding left in the after report was already in the before report.
+
+| | Before (1 Nov 2026) | After (14 Dec 2026) |
+|---|---|---|
+| Critical | 10 | 1 |
+| High | 11 | 0 |
+| Medium | 39 | 4 |
+| Low | 6 | 3 |
+| Total | 66 | 8 |
+| Open ports | 23 | 6 |
+
+The one critical left is the OS end-of-life finding (R-10). Open ports after: 22, 80, 111, 139, 445, and 137/udp. Reports: [`reports/before-2026-11-01.*`](reports/) and [`reports/after-2026-12-14.*`](reports/).
+
+My first verification scan that day still showed phpinfo() output and file inclusion under `/mutillidae/`, so I removed the remaining training apps and scanned again. The after report is that second scan.

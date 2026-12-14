@@ -1,6 +1,8 @@
 """Export a finished gvmd report as PDF, CSV and XML.
 
-Usage: python export_report.py REPORT_ID OUT_DIR
+Usage: python export_report.py REPORT_ID OUT_DIR NAME
+
+Writes OUT_DIR/NAME.pdf, NAME.csv and NAME.xml, e.g. NAME=after-2026-12-14.
 
 Runs gmp.sh for each format. gvmd returns PDF and CSV base64 encoded
 inside the XML response, so those get decoded before saving.
@@ -30,13 +32,13 @@ def fetch(report_id, fmt_id):
     return ET.fromstring(out)
 
 
-def main(report_id, out_dir):
+def main(report_id, out_dir, name):
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for ext, fmt_id in FORMATS.items():
         root = fetch(report_id, fmt_id)
         report = root.find("report")
-        path = out_dir / f"metasploitable2-openvas.{ext}"
+        path = out_dir / f"{name}.{ext}"
         if ext == "xml":
             path.write_bytes(ET.tostring(report))
         else:
@@ -46,4 +48,4 @@ def main(report_id, out_dir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3])
